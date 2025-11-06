@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adivinhe o Número - Fases e Pontos</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #6a11cb, #2575fc);
+        color: white;
+        text-align: center;
+        padding: 40px;
+    }
+    h1 {
+        font-size: 2.2em;
+    }
+    input {
+        padding: 10px;
+        font-size: 1em;
+        border: none;
+        border-radius: 5px;
+        margin: 10px;
+        width: 100px;
+        text-align: center;
+    }
+    button {
+        padding: 10px 20px;
+        font-size: 1em;
+        border: none;
+        border-radius: 5px;
+        background-color: #ff9800;
+        color: white;
+        cursor: pointer;
+        transition: 0.3s;
+        margin: 5px;
+    }
+    button:hover {
+        background-color: #ffb74d;
+    }
+    #mensagem {
+        margin-top: 20px;
+        font-size: 1.2em;
+    }
+    #pontuacao {
+        font-size: 1.1em;
+        margin-top: 15px;
+    }
+    footer {
+        margin-top: 40px;
+        font-size: 0.9em;
+        color: #e0e0e0;
+        opacity: 0.8;
+    }
+    footer span {
+        display: block;
+    }
+</style>
+</head>
+<body>
+    <h1>🎯 Adivinhe o Número</h1>
+    <h2>Fase: <span id="fase">1</span> | Pontos: <span id="pontos">0</span></h2>
+
+    <p id="instrucoes">Tente adivinhar o número entre <strong>1 e 10</strong>!</p>
+
+    <input type="number" id="palpite" placeholder="Seu palpite" min="1" max="10">
+    <button onclick="verificar()">Enviar</button>
+    <button onclick="reiniciar()">🔁 Reiniciar</button>
+
+    <p id="mensagem"></p>
+
+    <footer>
+        <hr style="width:50%; margin: 20px auto; border: 1px solid rgba(255,255,255,0.2);">
+        <span>👨‍💻 Criado por: <strong>Gustavo Ferreira da Silva</strong></span>
+        <span>🏫 Escola: <strong>Colégio Estadual Vital Brasil</strong></span>
+    </footer>
+
+    <script>
+        let fase = 1;
+        let pontos = 0;
+        let maxNumero = 10;
+        let numeroSecreto = Math.floor(Math.random() * maxNumero) + 1;
+        let tentativas = 0;
+
+        function verificar() {
+            const entrada = document.getElementById('palpite');
+            const mensagem = document.getElementById('mensagem');
+            const chute = Number(entrada.value);
+
+            if (!chute || chute < 1 || chute > maxNumero) {
+                mensagem.textContent = `❌ Digite um número entre 1 e ${maxNumero}.`;
+                return;
+            }
+
+            tentativas++;
+
+            if (chute < numeroSecreto) {
+                mensagem.textContent = "🔼 O número secreto é maior!";
+            } else if (chute > numeroSecreto) {
+                mensagem.textContent = "🔽 O número secreto é menor!";
+            } else {
+                const bonus = Math.max(0, 100 - tentativas * 10);
+                pontos += bonus;
+                mensagem.innerHTML = `🎉 Acertou! O número era ${numeroSecreto}.<br>💥 Você ganhou ${bonus} pontos!`;
+                proximaFase();
+            }
+
+            document.getElementById('pontos').textContent = pontos;
+            entrada.value = "";
+            entrada.focus();
+        }
+
+        function proximaFase() {
+            fase++;
+            maxNumero += 10;
+            numeroSecreto = Math.floor(Math.random() * maxNumero) + 1;
+            tentativas = 0;
+            document.getElementById('fase').textContent = fase;
+            document.getElementById('instrucoes').innerHTML = `Agora tente adivinhar o número entre <strong>1 e ${maxNumero}</strong>!`;
+        }
+
+        function reiniciar() {
+            fase = 1;
+            pontos = 0;
+            maxNumero = 10;
+            numeroSecreto = Math.floor(Math.random() * maxNumero) + 1;
+            tentativas = 0;
+            document.getElementById('fase').textContent = fase;
+            document.getElementById('pontos').textContent = pontos;
+            document.getElementById('mensagem').textContent = "";
+            document.getElementById('instrucoes').innerHTML = `Tente adivinhar o número entre <strong>1 e ${maxNumero}</strong>!`;
+            document.getElementById('palpite').value = "";
+            document.getElementById('palpite').focus();
+        }
+    </script>
+</body>
+</html>
+
